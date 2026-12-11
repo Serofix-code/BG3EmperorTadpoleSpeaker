@@ -40,6 +40,31 @@ If the scene starts on its own, the game just takes the first character in its p
 
 ## What the mod does
 
+It does two things. Neither edits game files or dialogs.
+
+### Tadpole button only for characters who took a tadpole
+
+When the first tadpole is eaten, the game turns the tadpole button on for everyone who accepted the powers, Tav included, and gives them Illithid Persuasion for free. The mod hides the button on everyone who never took a tadpole and shows it again as soon as they do.
+
+A character counts as having taken one when they:
+
+- ate a tadpole
+- got a tadpole point (after the tree is open, picking up a tadpole jar gives the point straight to whoever picked it up)
+- picked a power in the tree
+- used the astral tadpole
+
+This also works on existing saves. Characters who already ate one keep their button. The one case the mod can't see in an old save is a character whose only tadpoles came from picking up jars, without ever spending a point. Use the console command below for them.
+
+So if you want Tav to stay clean, pick up tadpole jars with the character who eats them.
+
+Script Extender console commands, for the character you have selected:
+
+- `!tadpolebutton show` shows the button
+- `!tadpolebutton hide` hides it no matter what
+- `!tadpolebutton list` prints every party member and whether they count
+
+### Speaker for the Emperor's astral tadpole
+
 When the scene starts on its own, the mod starts it first with a better speaker:
 
 1. your own character, if they never unlocked a power
@@ -47,7 +72,7 @@ When the scene starts on its own, the mod starts it first with a better speaker:
 
 If nobody fits, or none of them can talk right now, the game picks like it always does. Clicking on the Emperor yourself isn't changed.
 
-It doesn't edit any game files or dialogs, it only picks the speaker. Not tested in a full playthrough yet, so tell me if the scene still picks the wrong character. The Script Extender console prints a line starting with `[EmperorTadpoleSpeaker]` when it steps in.
+Not tested in a full playthrough yet, so tell me if something doesn't work. The Script Extender console prints lines starting with `[EmperorTadpoleSpeaker]` when the mod does something.
 
 ## Install
 
@@ -55,7 +80,7 @@ It doesn't edit any game files or dialogs, it only picks the speaker. Not tested
 2. Put `EmperorTadpoleSpeaker.pak` in `%LOCALAPPDATA%\Larian Studios\Baldur's Gate 3\Mods`.
 3. Enable it in your mod manager.
 
-It's safe to add to an existing save. It only matters at the end of Act 2.
+It's safe to add to an existing save.
 
 ## Build
 

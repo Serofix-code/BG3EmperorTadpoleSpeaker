@@ -98,4 +98,6 @@ Ext.Osiris.RegisterListener("AutomatedDialogRequestFailed", 2, "before", functio
     afterRezAD(dialog, "INT_PlayAfterOrpheus_AfterADFailed")
 end)
 
+Ext.Require("TadpoleButton.lua")
+
 log("loaded")

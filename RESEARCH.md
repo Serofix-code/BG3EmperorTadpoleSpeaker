@@ -126,8 +126,10 @@ Each character's tadpole button is set on its own with `SetTadpoleTreeState(char
 Ideas, not built yet:
 
 1. **Keep a character fully out of the tree.** Stop the automatic acceptance for your own character (or anyone you pick), so they don't get the free power or the button and can't eat tadpoles. Doable with Script Extender by removing the acceptance right after the game adds it.
-2. **Hide the tadpole button** for characters who never picked a power, with `SetTadpoleTreeState`. Needs to be set again after the game resets it.
-3. **Pick the speaker** for the astral tadpole scene. Done, that's the mod in this repo.
+2. **Hide the tadpole button** for characters who never took a tadpole, with `SetTadpoleTreeState`. Done in version 1.1 of the mod in this repo. It sets the state again after each place the game sets it.
+3. **Pick the speaker** for the astral tadpole scene. Done, version 1.0.
+
+There's no Osiris query for how many tadpole points a character has. The game only offers `GetTadpolePowersCount` (powers owned, the free one counts as 1) and `HasTadpolePower`. That's why the mod also records every `PROC_AddTadpolePoint` it sees.
 4. **Party wide lines.** The few global flags above can't become per character without editing the dialogs themselves, which would clash with other mods and game updates. Not worth it for 1 to 5 lines each.
 
 ## How this was checked
