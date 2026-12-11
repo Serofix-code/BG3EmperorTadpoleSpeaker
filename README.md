@@ -42,26 +42,32 @@ If the scene starts on its own, the game just takes the first character in its p
 
 It does two things. Neither edits game files or dialogs.
 
-### Tadpole button only for characters who took a tadpole
+### Tadpole powers off for Tavs who never took a tadpole
 
-When the first tadpole is eaten, the game turns the tadpole button on for everyone who accepted the powers, Tav included, and gives them Illithid Persuasion for free. The mod hides the button on everyone who never took a tadpole and shows it again as soon as they do.
+When the first tadpole is eaten, the game turns the tadpole powers on for everyone who accepted them, Tav included, and gives them Illithid Persuasion for free. The mod sets the tadpole button back to how it looks before anyone ate a tadpole ("you don't have a tadpole") on Tavs who never took one, and turns it on again as soon as they do.
 
-A character counts as having taken one when they:
+The button itself stays on the hotbar. The game doesn't let a script remove it, this is the closest it gets.
+
+Only characters you made yourself count as Tavs: your Tav or Dark Urge, other players' Tavs and hirelings. The origin companions (Astarion, Gale, Karlach, Lae'zel, Shadowheart, Wyll, Jaheira, Minsc, Minthara, Halsin) are left alone, so you can still give them tadpoles like normal.
+
+It doesn't remove the tadpole itself. The `ILLITHID` tag that Moonrise Towers and other places check is never touched, so the Absolute's followers still let you in.
+
+A Tav counts as having taken one when they:
 
 - ate a tadpole
 - got a tadpole point (after the tree is open, picking up a tadpole jar gives the point straight to whoever picked it up)
 - picked a power in the tree
 - used the astral tadpole
 
-This also works on existing saves. Characters who already ate one keep their button. The one case the mod can't see in an old save is a character whose only tadpoles came from picking up jars, without ever spending a point. Use the console command below for them.
+This also works on existing saves. Tavs who already ate one keep their button. If you used 1.1.0, which also changed companions, 1.1.1 gives each companion the game's own state back the next time they're in the party. The one case the mod can't see in an old save is a character whose only tadpoles came from picking up jars, without ever spending a point. Use the console command below for them.
 
 So if you want Tav to stay clean, pick up tadpole jars with the character who eats them.
 
 Script Extender console commands, for the character you have selected:
 
-- `!tadpolebutton show` shows the button
-- `!tadpolebutton hide` hides it no matter what
-- `!tadpolebutton list` prints every party member and whether they count
+- `!tadpolebutton show` turns the powers on
+- `!tadpolebutton hide` turns them off no matter what, also works on companions
+- `!tadpolebutton list` prints every party member, whether they're a Tav and whether they count
 
 ### Speaker for the Emperor's astral tadpole
 

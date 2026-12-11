@@ -1,9 +1,11 @@
--- Tadpole button only for characters who took a tadpole.
+-- Tadpole button only for Tavs who took a tadpole.
 --
 -- When the first tadpole is eaten, the game turns the tadpole button on for
 -- everyone who accepted the powers and gives them Illithid Persuasion for free.
--- This hides the button (SetTadpoleTreeState 0) on everyone who never took one,
--- and puts back the game's own state as soon as they do.
+-- This sets the button back to its "no tadpole" state (SetTadpoleTreeState 0)
+-- on Tavs who never took one, and puts back the game's own state as soon as
+-- they do. Origin companions are not changed. Tags are never touched, so the
+-- ILLITHID tag that Moonrise Towers and other places check stays.
 --
 -- A character counts as having taken a tadpole when any of these is true:
 --   * GLO_Tadpole_Event_FirstConsumed is set on them (they ate one from a jar)
@@ -35,6 +37,7 @@ local function vars()
     PersistentVars = PersistentVars or {}
     PersistentVars.TookTadpole = PersistentVars.TookTadpole or {}
     PersistentVars.Ignored = PersistentVars.Ignored or {}
+    PersistentVars.Restored = PersistentVars.Restored or {}
     return PersistentVars
 end
 
@@ -77,10 +80,27 @@ local function gameState(char)
     return 1
 end
 
+-- Only characters you made yourself (Tav, Dark Urge, other players' Tavs,
+-- hirelings). The 10 origin companions are left to the game.
+local function isTav(char)
+    return #rows(Osi.DB_Origins, char) == 0
+end
+
 local function apply(char)
     if char == nil then return end
-    local state = tookTadpole(char) and gameState(char) or 0
-    pcall(Osi.SetTadpoleTreeState, char, state)
+    local v = vars()
+    local k = key(char)
+    if v.Ignored[k] then
+        pcall(Osi.SetTadpoleTreeState, char, 0)
+    elseif isTav(char) then
+        local state = tookTadpole(char) and gameState(char) or 0
+        pcall(Osi.SetTadpoleTreeState, char, state)
+    elseif not v.Restored[k] then
+        -- Version 1.1.0 also changed companions. Give each one the game's own
+        -- state back once, then leave them alone.
+        v.Restored[k] = true
+        pcall(Osi.SetTadpoleTreeState, char, gameState(char))
+    end
 end
 
 local function applyAll()
@@ -100,6 +120,7 @@ local function markTook(char, why)
     local v = vars()
     local k = key(char)
     v.Ignored[k] = nil
+    v.Restored[k] = nil
     if not v.TookTadpole[k] then
         v.TookTadpole[k] = true
         log(tostring(char) .. " took a tadpole (" .. why .. "), showing the button")
@@ -153,7 +174,7 @@ Ext.RegisterConsoleCommand("tadpolebutton", function(_, action)
         log(tostring(char) .. " no longer counted by the mod")
     else
         for _, c in ipairs(players()) do
-            log(string.format("%s took=%s game=%d", tostring(c), tostring(tookTadpole(c)), gameState(c)))
+            log(string.format("%s tav=%s took=%s game=%d", tostring(c), tostring(isTav(c)), tostring(tookTadpole(c)), gameState(c)))
         end
     end
 end)
