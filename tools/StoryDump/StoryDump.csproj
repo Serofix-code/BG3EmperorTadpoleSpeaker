@@ -1,0 +1,13 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <LSLibPath Condition="'$(LSLibPath)' == ''">E:\Vortex Mods\baldursgate3\ExportTool-v1.20.4\tools\LSLib.dll</LSLibPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="LSLib"><HintPath>$(LSLibPath)</HintPath></Reference>
+  </ItemGroup>
+</Project>
+

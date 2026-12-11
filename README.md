@@ -16,7 +16,11 @@ In the dialog `INT_EmperorRevealed_AfterOrpheus` the options look like this:
 | Actually, I'd rather not. | doesn't have `TADPOLE_ASSIGNED` |
 | Drop it on the ground and stomp on it. | doesn't have `TADPOLE_ASSIGNED` |
 
-`TADPOLE_ASSIGNED` is set in `GLO_Tadpole_PostEA` the first time a character unlocks a power in the illithid tree, and only on that character. Eating a tadpole gives that character a point. Spending it on a power is what sets the tag.
+`TADPOLE_ASSIGNED` is set in `GLO_Tadpole_PostEA` the first time a character picks a power in the illithid tree, and only on that character. Eating a tadpole gives that character a point. Spending it on a power is what sets the tag.
+
+When the first tadpole is eaten, everyone who accepted the powers gets Illithid Persuasion for free, your own character included. That free power doesn't set the tag, save games confirm it.
+
+The whole tadpole system is written up in [RESEARCH.md](RESEARCH.md).
 
 Other things that are per character too:
 
