@@ -80,6 +80,41 @@ Each use moves that character's own counter up one step (`GLO_TadpoledCount1` to
 - Later only someone with `GLO_Daisy_State_AstralIndividualAccepted` can use it. Your own character has it automatically, companions get it through their dialogs.
 - Using it gives only that character the `TAD_PARTIAL_CEREMORPH` status, the `PARTIAL_CEREMORPH` tag, the look, 6 extra points and 6 powers for free.
 
+## Turning into a full mind flayer
+
+There are two ways for the party:
+
+- **The endgame tadpole.** At the end of the game you can use the special tadpole to transform. The dialog sets `END_General_Event_DialogFullCeremorph` and the script puts the `MIND_FLAYER_FORM` status on that character.
+- **The spell `Shout_MindFlayerForm`.** It puts the exact same `MIND_FLAYER_FORM` status on whoever casts it. Normal players only get it through mods or the console.
+
+The story doesn't care which way you used. `Act3c_END_Misc` has a rule that runs when anyone gets `MIND_FLAYER_FORM`, from anything except the Thrall of the Absolute game over:
+
+- that character gets the `FULL_CEREMORPH` tag
+- the endgame tadpole is taken off the map and `END_General_State_SupremeTadpoleAvailable` is cleared
+- the first character to get the tag becomes the party's mind flayer (`DB_END_General_PartyMindFlayer`). They get the finished crown controller item (`S_END_CrownController_Complete`) bound to them, and the global flags `END_General_State_PartyMemberIsMindFlayer` and, for your own character, `END_General_State_PlayerIsMindFlayer` are set. For Karlach it's `END_General_State_CompKarlachIsMindFlayer`.
+
+None of this is undone when the form ends. It doesn't break a save, people do it in normal runs, the game just treats that character as a mind flayer from then on. The tadpole flags (`TADPOLE_ASSIGNED`, first consumed, points, the tree) are not touched by it.
+
+The civilian versions (`Shout_LOW_MindFlayerFormCivilian`, `Shout_END_MindFlayerFormCivilian`) use other statuses that the story only reacts to for specific Lower City NPCs. They change your look but give none of the mind flayer passives.
+
+### What reacts to it before the endgame
+
+All 9,220 dialogs were scanned for checks on `FULL_CEREMORPH`, the `MINDFLAYER` tag and the `END_General_State_*MindFlayer` flags. 77 dialogs check them. 64 of those are endgame or epilogue dialogs (`END_` and `EPI_`), and 10 more are the companions' `InPartyEND` dialogs, which the game only uses in the endgame (`DB_END_General_InPartyDialogs`). What's left:
+
+| Where | What happens if the character you talk with has `FULL_CEREMORPH` |
+| --- | --- |
+| Withers, "Can you help me change my class?" | "Most impossible, for thou art illithid." No respec. |
+| Karlach, "Can I kiss you?" | the option is gone |
+| Magic mirror | can't use it to change your looks (`GLO_MagicMirror`) |
+| Githyanki creche, zaith'isk | its leftover statuses are removed (`Act1b_CRE_GithInfirmary`) |
+| Thrall of the Absolute game over | a different line |
+
+The mind flayer form also has the `MINDFLAYER` tag, which counts as a telepath (`QRY_IsTelepath`). The only script that asks is the crime interrogation, about the guard, not about you. The "became a mind flayer" ending achievement checks `END_General_State_PlayerIsMindFlayer` at the end.
+
+So outside the endgame, transforming one character costs you respec at Withers and the magic mirror for that character, and Karlach's kiss option if it's the one romancing her. Everything else waits for the endgame, where the game already handles a party member who's a mind flayer before the choice (there are lines like `RejectedOrpheus_AlreadyMindFlayer`).
+
+The full list is in [research/mindflayer_checks.tsv](research/mindflayer_checks.tsv).
+
 ## The tadpole button
 
 Each character's tadpole button is set on its own with `SetTadpoleTreeState(character, state)`. From how the scripts use it: `0` when the tree isn't open yet or the character has no tadpole, `1` when the character refused, `2` when it's open. The game sets it again when a character becomes active, so a mod that changes it has to keep setting it. There's a debug text event `tadui <state>` for the host character.
@@ -140,6 +175,6 @@ There's no Osiris query for how many tadpole points a character has. The game on
 - Osiris databases read straight out of save games (`StorySave.bin`).
 - Not checked: the engine side, like exactly what the UI does for each button state. That part isn't in any data file.
 
-The tools are in [tools](tools): `scan_dialogs.py` for the dialog scan and `StoryDump` for reading save databases and flag names. Both need LSLib's Divine.exe to unpack the game files first.
+The tools are in [tools](tools): `scan_dialogs.py` for the dialog scan, `scan_mindflayer.py` for the mind flayer checks and `StoryDump` for reading save databases and flag names. Both need LSLib's Divine.exe to unpack the game files first.
 
 The source code is public. See LICENSE for what you can do with it.
