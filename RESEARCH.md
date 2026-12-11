@@ -99,7 +99,7 @@ The civilian versions (`Shout_LOW_MindFlayerFormCivilian`, `Shout_END_MindFlayer
 
 ### What reacts to it before the endgame
 
-All 9,220 dialogs were scanned for checks on `FULL_CEREMORPH`, the `MINDFLAYER` tag and the `END_General_State_*MindFlayer` flags. 77 dialogs check them. 64 of those are endgame or epilogue dialogs (`END_` and `EPI_`), and 10 more are the companions' `InPartyEND` dialogs, which the game only uses in the endgame (`DB_END_General_InPartyDialogs`). What's left:
+All 9,371 dialogs (`Gustav.pak` and `Shared.pak`) were scanned for checks on `FULL_CEREMORPH`, the `MINDFLAYER` tag and the `END_General_State_*MindFlayer` flags. 79 dialogs check them. 64 of those are endgame or epilogue dialogs (`END_` and `EPI_`), and 10 more are the companions' `InPartyEND` dialogs, which the game only uses in the endgame (`DB_END_General_InPartyDialogs`). 2 are generic combat barks for real mind flayer enemies. What's left:
 
 | Where | What happens if the character you talk with has `FULL_CEREMORPH` |
 | --- | --- |
@@ -175,6 +175,6 @@ There's no Osiris query for how many tadpole points a character has. The game on
 - Osiris databases read straight out of save games (`StorySave.bin`).
 - Not checked: the engine side, like exactly what the UI does for each button state. That part isn't in any data file.
 
-The tools are in [tools](tools): `scan_dialogs.py` for the dialog scan, `scan_mindflayer.py` for the mind flayer checks, `export_mindflayer_dialog.py` for the mind flayer lines as text and `StoryDump` for reading save databases and flag names. Both need LSLib's Divine.exe to unpack the game files first.
+The tools are in [tools](tools): `scan_dialogs.py` for the dialog scan, `scan_mindflayer.py` for the mind flayer checks, `export_dialog_lines.py` for the mind flayer and drow lines as text and `StoryDump` for reading save databases, flag names and every id used in the world data. They need LSLib's Divine.exe to unpack the game files first.
 
 The source code is public. See LICENSE for what you can do with it.

@@ -193,3 +193,5 @@ GustavDev/Story/Dialogs/Companions/ShadowHeart_InPartyEND.lsj	FULL_CEREMORPH	Tru
 GustavDev/Story/Dialogs/Companions/Wyll_InPartyEND.lsj	FULL_CEREMORPH	False	speaker1	1
 GustavDev/Story/Dialogs/Companions/Wyll_InPartyEND.lsj	FULL_CEREMORPH	True	speaker1	1
 GustavDev/Story/Dialogs/Global/GLO_ThrallOfTheAbsolute_GameOver.lsj	FULL_CEREMORPH	True	speaker1	1
+Shared/Story/Dialogs/Generics/NO_RECORD/CMB_AD_CombatFallback.lsj	MINDFLAYER	True	speaker0	1
+Shared/Story/Dialogs/Generics/NO_RECORD/CMB_AD_SeekFallback.lsj	MINDFLAYER	True	speaker0	1
