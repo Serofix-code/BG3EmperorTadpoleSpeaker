@@ -63,7 +63,7 @@ Party wide (anyone in the party counts):
 | `GLO_Tadpole_Event_AstralTouchedTadpoleEaten` | anyone ate the astral tadpole | 4 dialogs: the Emperor after Orpheus, using the astral tadpole, 2 dream visitor camp scenes |
 | `GLO_Tadpole_State_ReceivedAstralTadpole` | the party got the astral tadpole | 8 dialogs |
 
-The full list, dialog by dialog, is in [research/dialog_checks.tsv](research/dialog_checks.tsv).
+The full list, dialog by dialog, is in [dialog-specific/tadpole_dialog_checks.tsv](dialog-specific/tadpole_dialog_checks.tsv).
 
 ## Using the tadpole in conversations
 
@@ -113,7 +113,7 @@ The mind flayer form also has the `MINDFLAYER` tag, which counts as a telepath (
 
 So outside the endgame, transforming one character costs you respec at Withers and the magic mirror for that character, and Karlach's kiss option if it's the one romancing her. Everything else waits for the endgame, where the game already handles a party member who's a mind flayer before the choice (there are lines like `RejectedOrpheus_AlreadyMindFlayer`).
 
-The full list is in [research/mindflayer_checks.tsv](research/mindflayer_checks.tsv).
+The full list is in [dialog-specific/mindflayer_dialog_checks.tsv](dialog-specific/mindflayer_dialog_checks.tsv). Every line itself, with the replies that follow, is in [dialog-specific/mindflayer_dialog.txt](dialog-specific/mindflayer_dialog.txt).
 
 ## The tadpole button
 
@@ -175,6 +175,6 @@ There's no Osiris query for how many tadpole points a character has. The game on
 - Osiris databases read straight out of save games (`StorySave.bin`).
 - Not checked: the engine side, like exactly what the UI does for each button state. That part isn't in any data file.
 
-The tools are in [tools](tools): `scan_dialogs.py` for the dialog scan, `scan_mindflayer.py` for the mind flayer checks and `StoryDump` for reading save databases and flag names. Both need LSLib's Divine.exe to unpack the game files first.
+The tools are in [tools](tools): `scan_dialogs.py` for the dialog scan, `scan_mindflayer.py` for the mind flayer checks, `export_mindflayer_dialog.py` for the mind flayer lines as text and `StoryDump` for reading save databases and flag names. Both need LSLib's Divine.exe to unpack the game files first.
 
 The source code is public. See LICENSE for what you can do with it.
